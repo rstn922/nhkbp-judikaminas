@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Spatial Feed — NATAL NHKBP MINAS 2026 · Google Drive Showcase</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;0,6..96,800;1,6..96,400;1,6..96,500&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell" id="appShell" data-mode="perspective" data-mood="0">
+    <!-- Living Studio Gallery Backdrop (GPU-Only Lightweight Animated Atmosphere) -->
+    <div class="studio-backdrop" aria-hidden="true">
+      <div class="studio-grid"></div>
+      <div class="studio-orb studio-orb-1"></div>
+      <div class="studio-orb studio-orb-2"></div>
+      <div class="studio-orb studio-orb-3"></div>
+      <div class="studio-mood-aura" id="studioMoodAura"></div>
+      <div class="studio-horizon"></div>
+      <div class="studio-motes">
+        <span class="mote m1"></span>
+        <span class="mote m2"></span>
+        <span class="mote m3"></span>
+        <span class="mote m4"></span>
+        <span class="mote m5"></span>
+        <span class="mote m6"></span>
+      </div>
+    </div>
+
+    <!-- Whisper-Quiet Top Bar -->
+    <header class="top-bar">
+      <div class="brand-group">
+        <div class="brand-mark">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span class="brand-title">Spatial<em>Feed</em></span>
+        </div>
+
+        <a
+          class="folder-pill"
+          id="driveFolderLink"
+          href="https://drive.google.com/drive/folders/17xeIINI5coDZSjtPEQ3f0XBCLvSwLgCL"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Buka folder sumber di Google Drive"
+        >
+          <svg class="drive-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
+          </svg>
+          <span class="folder-pill-text" id="folderTitleLabel">NATAL NHKBP MINAS 2026</span>
+          <svg class="ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17 17 7M7 7h10v10" />
+          </svg>
+        </a>
+      </div>
+
+      <div class="top-status">
+        <span class="slide-counter" id="slideCounter" aria-live="polite">001 / 607</span>
+
+        <button
+          type="button"
+          class="icon-pill grid-quick-btn"
+          id="openGridBtn"
+          title="Cari & jelajahi semua foto"
+          aria-label="Cari dan jelajahi semua foto"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1.2" />
+            <rect x="14" y="3" width="7" height="7" rx="1.2" />
+            <rect x="3" y="14" width="7" height="7" rx="1.2" />
+            <rect x="14" y="14" width="7" height="7" rx="1.2" />
+          </svg>
+          <span class="btn-label">Semua</span>
+        </button>
+
+        <button
+          type="button"
+          class="icon-pill replay-btn"
+          id="replayBtn"
+          title="Putar ulang animasi masuk"
+          aria-label="Putar ulang animasi masuk"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+            <path d="M3 3v5h5" />
+          </svg>
+          <span class="btn-label">Replay</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Interactive 3D Stage -->
+    <main class="stage-wrapper" id="stageWrapper" aria-label="Galeri foto Google Drive interaktif">
+      <div class="carousel-stage" id="carouselStage" role="region" aria-roledescription="carousel" aria-label="Galeri Foto Google Drive">
+
+        <!-- Layer 1: iPhone 18 Pro Max Back Chassis & Floor Reflection -->
+        <div class="phone-layer phone-back" id="phoneBack" aria-hidden="true">
+          <div class="phone-body-shadow"></div>
+          <div class="phone-backplate"></div>
+          <div class="phone-reflection">
+            <div class="phone-reflection-shape">
+              <div class="reflection-nav-bar"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Layer 2: Isolated 3D Perspective Wing Cards Track (Virtualized 11-Slot Pool) -->
+        <div class="cards-viewport" id="cardsViewport">
+          <div class="cards-track" id="cardsTrack"></div>
+        </div>
+
+        <!-- Layer 3: iPhone 18 Pro Max Ultra-Thin Titanium Bezel + Dynamic Island (Locked Immovable Layer) -->
+        <div class="phone-layer phone-front" id="phoneFront" aria-hidden="true">
+          <!-- Titanium Side Controls: Action, Volume, Power, Camera Control -->
+          <span class="hw-btn hw-action"></span>
+          <span class="hw-btn hw-vol-up"></span>
+          <span class="hw-btn hw-vol-down"></span>
+          <span class="hw-btn hw-power"></span>
+          <span class="hw-btn hw-camera-ctrl"></span>
+
+          <div class="phone-bezel">
+            <div class="phone-screen-chrome">
+              <!-- Top Section: Status Bar + Locked Dynamic Island + Chapter Stories Tray -->
+              <div class="phone-top-zone">
+                <div class="phone-status-row">
+                  <span class="status-time">9:41</span>
+                  <div class="dynamic-island">
+                    <span class="island-sensor"></span>
+                    <span class="island-camera"></span>
+                  </div>
+                  <span class="status-icons">
+                    <svg class="st-signal" viewBox="0 0 14 10" fill="currentColor">
+                      <rect x="0.5" y="6.5" width="2" height="3.2" rx="0.6" />
+                      <rect x="3.8" y="4.8" width="2" height="4.9" rx="0.6" />
+                      <rect x="7.1" y="2.8" width="2" height="6.9" rx="0.6" />
+                      <rect x="10.4" y="0.8" width="2" height="8.9" rx="0.6" />
+                    </svg>
+                    <span class="st-battery"><span class="st-battery-fill"></span></span>
+                  </span>
+                </div>
+
+                <div class="stories-bar" id="storiesBar">
+                  <button type="button" class="story-item story-own" data-story="0" tabindex="-1" title="Lompat ke awal galeri" aria-label="Awal galeri">
+                    <span class="story-ring">
+                      <span class="story-avatar story-av-0"></span>
+                    </span>
+                    <span class="story-plus">+</span>
+                  </button>
+                  <button type="button" class="story-item" data-story="1" tabindex="-1" title="Lompat ke bagian 25%" aria-label="Bagian 25 persen">
+                    <span class="story-ring active-ring">
+                      <span class="story-avatar story-av-1"></span>
+                    </span>
+                  </button>
+                  <button type="button" class="story-item" data-story="2" tabindex="-1" title="Lompat ke bagian 50%" aria-label="Bagian 50 persen">
+                    <span class="story-ring active-ring">
+                      <span class="story-avatar story-av-2"></span>
+                    </span>
+                  </button>
+                  <button type="button" class="story-item" data-story="3" tabindex="-1" title="Lompat ke bagian 75%" aria-label="Bagian 75 persen">
+                    <span class="story-ring active-ring">
+                      <span class="story-avatar story-av-3"></span>
+                    </span>
+                  </button>
+                  <button type="button" class="story-item" data-story="4" tabindex="-1" title="Lompat ke akhir galeri" aria-label="Akhir galeri">
+                    <span class="story-ring active-ring">
+                      <span class="story-avatar story-av-4"></span>
+                    </span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Transparent Middle Window where Active Post Card Lives -->
+              <div class="phone-card-window"></div>
+
+              <!-- Bottom Section: Caption Preview + Instagram Bottom Nav Bar -->
+              <div class="phone-bottom-zone">
+                <div class="phone-caption-preview" id="phoneCaptionPreview">
+                  <span class="caption-line caption-line-primary" id="activeCaptionAuthor">nhkbp.minas</span>
+                  <span class="caption-line caption-line-secondary" id="activeCaptionText">NATAL NHKBP MINAS 2026</span>
+                </div>
+
+                <div class="ig-bottom-nav">
+                  <span class="ig-nav-icon is-active">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.3 3.6 10a1 1 0 0 0-.38.78V20a1 1 0 0 0 1 1h5.2a.8.8 0 0 0 .8-.8v-5.1h3.56v5.1a.8.8 0 0 0 .8.8h5.2a1 1 0 0 0 1-1v-9.22a1 1 0 0 0-.38-.78L12 3.3Z"/></svg>
+                  </span>
+                  <span class="ig-nav-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-3.8-3.8"/></svg>
+                  </span>
+                  <span class="ig-nav-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="M12 8v8M8 12h8"/></svg>
+                  </span>
+                  <span class="ig-nav-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.8-9.2-9.2C1.6 8.2 3.7 5 6.9 5c1.9 0 3.5 1 4.4 2.4h1.4C13.6 6 15.2 5 17.1 5c3.2 0 5.3 3.2 4.1 6.3-1.7 4.4-9.2 9.2-9.2 9.2Z"/></svg>
+                  </span>
+                  <span class="ig-nav-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.5"/><path d="M5.5 19.5c1.2-3 3.6-4.5 6.5-4.5s5.3 1.5 6.5 4.5"/></svg>
+                  </span>
+                </div>
+                <div class="phone-home-indicator"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Soft Studio Edge Fade Curtains -->
+        <div class="edge-fade edge-fade-left" aria-hidden="true"></div>
+        <div class="edge-fade edge-fade-right" aria-hidden="true"></div>
+      </div>
+
+      <!-- Desktop Floating Edge Nav Arrows -->
+      <button type="button" class="stage-arrow stage-arrow-prev" id="prevBtn" aria-label="Foto sebelumnya">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m15 18-6-6 6-6" />
+        </svg>
+      </button>
+      <button type="button" class="stage-arrow stage-arrow-next" id="nextBtn" aria-label="Foto berikutnya">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m9 18 6-6-6-6" />
+        </svg>
+      </button>
+
+      <!-- Chunked Lazy Grid Gallery Panel (Browse & Search All 607 Drive Photos) -->
+      <section class="grid-view-panel" id="gridViewPanel" aria-label="Galeri semua foto Google Drive" aria-hidden="true">
+        <div class="grid-panel-header">
+          <div class="grid-search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" />
+            </svg>
+            <input
+              type="search"
+              id="gridSearchInput"
+              class="grid-search-input"
+              placeholder="Cari nama atau nomor foto (mis. IMG_0120 atau 120)..."
+              autocomplete="off"
+            />
+            <button type="button" id="gridSearchClear" class="grid-search-clear" aria-label="Hapus pencarian" hidden>&times;</button>
+          </div>
+
+          <div class="grid-header-meta">
+            <span class="grid-count-badge" id="gridCountLabel">607 Foto</span>
+            <button type="button" class="icon-pill grid-back-btn" id="gridBackBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m15 18-6-6 6-6" />
+              </svg>
+              <span>3D Wing</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid-scroll-area" id="gridScrollArea">
+          <div class="photo-grid" id="gridContainer"></div>
+          <div class="grid-empty-state" id="gridEmptyState" hidden>
+            Tidak ada foto yang cocok dengan pencarian Anda.
+          </div>
+          <div class="grid-sentinel" id="gridSentinel" aria-hidden="true"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Ergonomic Bottom Control Dock -->
+    <footer class="control-dock">
+      <div class="dock-inner">
+        <button type="button" class="dock-nav-btn mobile-only" id="mobilePrevBtn" aria-label="Geser ke kiri">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m15 18-6-6 6-6" />
+          </svg>
+        </button>
+
+        <div class="mode-switch" role="tablist" aria-label="Mode tampilan galeri">
+          <span class="mode-indicator" id="modeIndicator" aria-hidden="true"></span>
+          <button type="button" class="mode-btn is-active" id="modePerspective" role="tab" aria-selected="true" data-view="perspective">
+            3D Wing
+          </button>
+          <button type="button" class="mode-btn" id="modeFlat" role="tab" aria-selected="false" data-view="flat">
+            Flat View
+          </button>
+          <button type="button" class="mode-btn" id="modeGrid" role="tab" aria-selected="false" data-view="grid">
+            Galeri
+          </button>
+        </div>
+
+        <!-- Shown for small folders (<= 18 photos) -->
+        <div class="dock-dots" id="dockDots" role="tablist" aria-label="Pilih foto"></div>
+
+        <!-- Shown for large Google Drive folders (> 18 photos, e.g. 607 photos) -->
+        <div class="dock-scrubber-wrap" id="dockScrubberWrap">
+          <input
+            type="range"
+            class="dock-scrubber"
+            id="dockScrubber"
+            min="0"
+            max="606"
+            value="0"
+            aria-label="Geser cepat antar foto"
+          />
+          <span class="dock-file-label" id="dockFileLabel">IMG_0001.JPG</span>
+        </div>
+
+        <button type="button" class="dock-nav-btn mobile-only" id="mobileNextBtn" aria-label="Geser ke kanan">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m9 18 6-6-6-6" />
+          </svg>
+        </button>
+      </div>
+
+      <p class="gesture-hint" id="gestureHint">Geser kiri / kanan · Klik foto untuk tampilan HD · Klik Editorial untuk efek poster</p>
+    </footer>
+  </div>
+
+  <!-- =========================================================================
+       Dual-Mode Photo Lightbox & Editorial Collage Modal
+       - Mode 'hd'        : Crisp full-resolution uncropped Google Drive photo (Landscape & Portrait)
+       - Mode 'editorial' : Signature Halftone Glitch + Multi-Direction Collage Poster
+       ========================================================================= -->
+  <div class="editorial-modal" id="editorialModal" data-modal-view="hd" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Penampil foto resolusi tinggi dan poster editorial">
+    <div class="editorial-backdrop" id="editorialBackdrop"></div>
+
+    <div class="editorial-toolbar">
+      <div class="editorial-toolbar-left">
+        <span class="editorial-badge" id="editorialBadge">001 / 607 · IMG_0001.JPG</span>
+      </div>
+
+      <div class="editorial-toolbar-actions">
+        <div class="modal-view-switch" role="tablist" aria-label="Mode tampilan modal">
+          <button type="button" class="modal-view-btn is-active" id="modalModeHd" role="tab" aria-selected="true" data-modal-mode="hd">
+            Foto HD
+          </button>
+          <button type="button" class="modal-view-btn" id="modalModeEditorial" role="tab" aria-selected="false" data-modal-mode="editorial">
+            Editorial
+          </button>
+        </div>
+
+        <a
+          class="editorial-action-btn"
+          id="modalDownloadBtn"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Unduh file asli resolusi penuh dari Google Drive"
+          aria-label="Unduh file asli"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          <span class="action-label">Unduh</span>
+        </a>
+
+        <a
+          class="editorial-action-btn"
+          id="modalDriveBtn"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Buka foto ini di Google Drive"
+          aria-label="Buka di Google Drive"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17 17 7M7 7h10v10" />
+          </svg>
+          <span class="action-label">Drive</span>
+        </a>
+
+        <button type="button" class="editorial-close-btn" id="editorialCloseBtn" aria-label="Tutup tampilan foto">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+          <span>Tutup</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Modal Prev / Next Navigation Arrows -->
+    <button type="button" class="modal-nav-btn modal-nav-prev" id="modalPrevBtn" aria-label="Foto sebelumnya">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m15 18-6-6 6-6" />
+      </svg>
+    </button>
+    <button type="button" class="modal-nav-btn modal-nav-next" id="modalNextBtn" aria-label="Foto berikutnya">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m9 18 6-6-6-6" />
+      </svg>
+    </button>
+
+    <!-- Mode 1: High-Resolution Uncropped Original Photo Stage -->
+    <div class="hd-photo-stage" id="hdPhotoStage">
+      <div class="hd-photo-frame" id="hdPhotoFrame">
+        <img class="hd-preview-img" id="hdPreviewImg" alt="" aria-hidden="true" referrerpolicy="no-referrer" />
+        <img class="hd-full-img" id="hdFullImg" alt="Foto resolusi tinggi" referrerpolicy="no-referrer" />
+        <div class="hd-loading-pill" id="hdLoadingPill" aria-live="polite">
+          <span class="hd-spinner" aria-hidden="true"></span>
+          <span>Memuat HD...</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mode 2: Signature 3:4 Editorial Halftone Glitch Collage Poster -->
+    <div class="editorial-stage-slot" id="editorialStageSlot">
+      <div class="editorial-poster" id="editorialPoster">
+        <div class="poster-face-stage" id="posterFaceStage">
+          <img class="face-original" id="faceOriginalImg" alt="Foto asli" referrerpolicy="no-referrer" />
+          <canvas class="face-halftone-canvas" id="faceHalftoneCanvas" aria-hidden="true"></canvas>
+          <div class="face-blush-patch" id="faceBlushPatch" aria-hidden="true"></div>
+          <svg class="face-ink-contours" id="faceInkContours" viewBox="0 0 400 533" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <div class="face-glitch-layer glitch-r" id="glitchLayerR" aria-hidden="true"></div>
+          <div class="face-glitch-layer glitch-c" id="glitchLayerC" aria-hidden="true"></div>
+          <div class="face-glitch-scanlines" aria-hidden="true"></div>
+        </div>
+
+        <div class="poster-collage-layer" id="posterCollageLayer"></div>
+      </div>
+    </div>
+
+    <p class="editorial-exit-hint" id="editorialExitHint">
+      Tekan <kbd>←</kbd> <kbd>→</kbd> untuk ganti foto · Klik di luar atau <kbd>ESC</kbd> untuk kembali
+    </p>
+  </div>
+
+  <script src="drive-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
